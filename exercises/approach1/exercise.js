@@ -16,6 +16,11 @@
  */
 const combinedLength = (a, b) => {
   // CODE HERE
+  if(!Array.isArray(a) || !Array.isArray(b)){
+    throw new TypeError("Invaild argument :Should all arguments are array.")
+  }
+  return a.length+b.length
+
 };
 
 /*
@@ -35,6 +40,13 @@ const combinedLength = (a, b) => {
  * @returns {Number}   sum of list
  */
 const sumArray = (xs) => {
+  if(!Array.isArray(xs)){
+    throw new TypeError("Invaild argument :Should argument be array.")
+  }
+  if(xs.some(item=>typeof(item)!='number')){
+    throw new TypeError("Invaild argument :array should have numbers")
+  }
+  return xs.reduce((acc,curr)=>acc+curr,0)
   // CODE HERE
 };
 
@@ -60,7 +72,17 @@ const sumArray = (xs) => {
  * @returns {String}   Message about the combined arrays
  */
 const combineAndPrint = (a, b) => {
-  // CODE HERE
+  try{
+    if(!Array.isArray(a) || !Array.isArray(b)){
+      throw new TypeError("Invalid arguments: both arguments must be arrays")
+    }
+    let length=combinedLength(a,b)
+    let sumValue=sumArray([...a,...b])
+    return `Combined length: ${length}; Combined sum of elements: ${sumValue}`
+  }catch(err){
+    return err.message
+  }
+ 
 };
 
 /*
@@ -81,9 +103,15 @@ const combineAndPrint = (a, b) => {
  * @param  {Function} fn Function to wrap
  * @return {Function}    Wrapped function
  */
-const wrapTryCatch = (fn) => (...args) => {
-  throw new Error("Delete this line and write your code below");
-  // CODE HERE
+const wrapTryCatch = (fn) =>{
+  let fn2=(...args)=>{
+    try{
+      return fn(...args)
+    }catch(err){
+      return undefined
+    }
+  }
+  return fn2
 };
 
 module.exports = {

@@ -16,6 +16,10 @@
  * @returns {undefined}    Nothing
  */
 const combinedLength = (a, b, cb) => {
+  if(!Array.isArray(a)||!Array.isArray(b)){
+    return cb(new TypeError("arguments shuld be array"))
+  }
+  return cb(null,a.length+b.length)
   // CODE HERE
 };
 
@@ -37,6 +41,13 @@ const combinedLength = (a, b, cb) => {
  * @returns {undefined}   Nothing
  */
 const sumArray = (xs, cb) => {
+  if(!Array.isArray(xs)){
+    return cb(new TypeError("Invaild argument :Should argument be array."))
+  }
+  if(xs.some(item=>typeof(item)!='number')){
+    return cb(new TypeError("Invaild argument :array should have numbers"))
+  }
+  return cb(null,xs.reduce((acc,curr)=>acc+curr,0))
   //CODE HERE
 };
 
@@ -66,7 +77,15 @@ const combineAndPrint = (a, b, cb) => {
   const errMsg = "Invalid arguments: both arguments must be arrays";
 
   combinedLength(a, b, (err1, L) => {
-    //CODE HERE
+    if(err1){
+      return cb(errMsg)
+    }
+    sumArray([...a,...b],(err,res)=>{
+      if(err){
+        return cb(errMsg)
+      }
+      return cb(null,`Combined length: ${L}; Combined sum of elements: ${res}`)
+    })
   });
 };
 
