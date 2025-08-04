@@ -103,15 +103,12 @@ const combineAndPrint = (a, b) => {
  * @param  {Function} fn Function to wrap
  * @return {Function}    Wrapped function
  */
-const wrapTryCatch = (fn) =>{
-  let fn2=(...args)=>{
+const wrapTryCatch = (fn) =>(...args)=>{
     try{
       return fn(...args)
     }catch(err){
       return undefined
     }
-  }
-  return fn2
 };
 
 module.exports = {
